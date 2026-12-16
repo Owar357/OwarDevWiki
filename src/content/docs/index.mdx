@@ -1,0 +1,45 @@
+---
+title: OwarDev Wiki
+description: Código, herramientas y soluciones en un solo lugar.
+template: splash # Remove or comment out this line to display the site sidebar on this page.
+hero:
+  tagline: Conocimiento práctico sobre desarrollo de software.
+  image:
+    html: '<img class="banner" src="../../../public/banner.png" alt="Banner de OwarDev" width="2048" height="768">'
+  actions:
+    - text: Visita Mi GitHub
+      link: https://github.com/Owar357
+      icon: github
+    - text: Novedades del sitio
+      link: /OwarDevWiki/novedades/
+      icon: rocket
+      variant: minimal
+    - text: Mis certificados
+      link: /OwarDevWiki/certificados/
+      icon: approve-check-circle
+      variant: minimal
+---
+
+import Stars from '../../components/Stars.astro';
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<Stars />
+
+## Mis cursos
+
+
+<div class="hub">
+  <CardGrid stagger>
+    <Card title="Docker" icon="seti:docker">
+      Comandos esenciales, imágenes, contenedores y resolución de problemas.
+
+      [Ver apuntes →](/OwarDevWiki/cursos/docker/primeros-pasos/01-que-es/)
+
+    </Card>
+    <Card title="Git y GitHub" icon="github">
+      Control de versiones, ramas, commits y flujo de trabajo colaborativo.
+
+      [Ver apuntes →](/OwarDevWiki/cursos/github/fundamentos/01-introduccion-y-configuracion/)
+    </Card>
+  </CardGrid>
+</div>

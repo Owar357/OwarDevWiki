@@ -1,0 +1,89 @@
+---
+interface Props {
+  fecha: string;
+  hora: string;
+  titulo: string;
+  nueva?: boolean;
+}
+
+const { fecha, hora, titulo, nueva = false } = Astro.props;
+---
+
+<article class:list={['cambio', { nueva }]}>
+  <div class="tarjeta">
+    <header>
+      <span class="fecha">{fecha} · {hora}</span>
+      {nueva && <span class="pill">Lo más nuevo</span>}
+    </header>
+    <p class="titulo">{titulo}</p>
+    <slot />
+  </div>
+</article>
+
+<style>
+  /* La línea vertical */
+  .cambio {
+    position: relative;
+    margin: 0 !important;
+    padding: 0 0 2rem 2rem;
+    border-inline-start: 2px solid #3b3f7a;
+  }
+
+  /* El punto */
+  .cambio::before {
+    content: '';
+    position: absolute;
+    top: 1.4rem;
+    left: -8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #5169f6;
+  }
+
+  .nueva::before {
+    background: #8b4dff;
+    box-shadow: 0 0 0 5px rgba(139, 77, 255, 0.25), 0 0 16px #8b4dff;
+  }
+
+  .tarjeta {
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-bg-nav);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .tarjeta:hover {
+    border-color: #8b4dff;
+    transform: translateX(4px);
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .fecha {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .pill {
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    font-size: var(--sl-text-xs);
+    color: #fff;
+    background: linear-gradient(90deg, #8b4dff, #5169f6);
+  }
+
+  .titulo {
+    margin-top: 0.25rem;
+    font-size: var(--sl-text-h3);
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+</style>

@@ -1,0 +1,43 @@
+:root:has(a[aria-current='page'][href*='/docker/']) {
+  --sl-color-accent-low: #0b2a4a;
+  --sl-color-accent: #2496ed;
+  --sl-color-accent-high: #a8d8ff;
+
+  /* Línea azul bajo la barra superior */
+  header.header {
+    border-bottom: 2px solid #2496ed;
+  }
+
+  /* Menú lateral con un tinte azul */
+  .sidebar-pane {
+    background-image: linear-gradient(180deg, rgba(36, 150, 237, 0.14), transparent 60%);
+  }
+
+  /* Resplandor suave detrás del contenido */
+  .main-frame {
+    background-image: radial-gradient(ellipse at top, rgba(36, 150, 237, 0.12), transparent 55%);
+  }
+
+  /* Título principal */
+  h1#_top {
+    color: var(--sl-color-accent-high);
+  }
+
+  /* Barra azul junto a cada subtítulo */
+  .sl-markdown-content h2 {
+    border-inline-start: 4px solid #2496ed;
+    padding-inline-start: 0.75rem;
+  }
+
+  /* Bloques de código */
+  .expressive-code pre {
+    border-color: rgba(36, 150, 237, 0.45);
+  }
+}
+
+/* Colores para el tema claro */
+:root[data-theme='light']:has(a[aria-current='page'][href*='/docker/']) {
+  --sl-color-accent-low: #d6ecff;
+  --sl-color-accent: #0b73c9;
+  --sl-color-accent-high: #084a82;
+}

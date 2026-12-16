@@ -1,0 +1,118 @@
+:root {
+  --sl-font: 'Inter', sans-serif;
+  --sl-font-mono: 'JetBrains Mono', monospace;
+}
+
+.hero a[href*="github.com/Owar357"] {
+  background: #238636;
+  color: #ffffff;
+  border-color: #2ea043;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.hero a[href*="github.com/Owar357"]:hover {
+  background: #2ea043;
+  box-shadow: 0 0 18px rgba(46, 160, 67, 0.55);
+}
+
+.hero {
+  grid-template-columns: 1fr !important;
+  gap: 2rem;
+  padding-top: 2rem;
+  text-align: center;
+}
+
+.hero > .hero-html {
+  width: 100% !important;
+  max-width: 60rem;
+  margin-inline: auto;
+  order: -1 !important;
+}
+
+.hero .hero-html img.banner {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 8 / 3 !important;
+  object-fit: cover;
+  padding: 0;
+  transform: none;
+  filter: none;
+  border-radius: 1rem;
+  box-shadow: 0 0 35px rgba(99, 80, 255, 0.3);
+}
+.hero .copy {
+  align-items: center;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.hero a[href$="/novedades/"],
+.hero a[href$="/certificados/"] {
+  padding-inline: 1.25rem;
+  color: #ffffff;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.hero a[href$="/novedades/"] {
+  background: #7c3aed;
+  border: 1px solid #8b5cf6;
+}
+
+.hero a[href$="/novedades/"]:hover {
+  background: #8b5cf6;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+}
+
+.hero a[href$="/certificados/"] {
+  background: #b45309;
+  border: 1px solid #d97706;
+}
+
+.hero a[href$="/certificados/"]:hover {
+  background: #d97706;
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.55);
+}
+
+/* ===== Tarjetas glass de "Mis cursos" ===== */
+.hub .card {
+  --tono: 36, 150, 237; /* azul */
+  position: relative;
+  border: 1px solid rgba(var(--tono), 0.3);
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgba(var(--tono), 0.16), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
+}
+
+/* Segunda tarjeta (Laravel) en rojo */
+.hub .card:nth-child(2) {
+  --tono: 255, 45, 32;
+}
+
+.hub .card:hover {
+  translate: 0 -6px;
+  border-color: rgba(var(--tono), 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 30px rgba(var(--tono), 0.4);
+}
+
+/* Toda la tarjeta es clicable */
+.hub .card a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Tema claro */
+:root[data-theme='light'] .hub .card {
+  background: linear-gradient(135deg, rgba(var(--tono), 0.12), rgba(255, 255, 255, 0.6));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}

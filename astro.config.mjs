@@ -1,0 +1,78 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightSidebarTopics from 'starlight-sidebar-topics';
+const base = '/OwarDevWiki';
+
+export default defineConfig({
+  site: 'https://owar357.github.io',
+  base: '/OwarDevWiki',
+  integrations: [
+    starlight({
+      title: 'OwarDev Wiki',
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
+      locales: {
+        root: { label: 'Español', lang: 'es' },
+      },
+      customCss: [
+        '@fontsource/inter/400.css',
+        '@fontsource/inter/600.css',
+        '@fontsource/inter/700.css',
+        '@fontsource/jetbrains-mono/400.css',
+        './src/styles/custom.css',
+        './src/styles/docker.css',
+      ],
+      plugins: [
+        starlightSidebarTopics([
+          {
+            label: 'Docker',
+            link: `${base}/cursos/docker/primeros-pasos/01-que-es/`,
+            icon: 'seti:docker',
+            items: [
+              {
+                label: 'Primeros pasos',
+                items: [{ autogenerate: { directory: 'cursos/docker/primeros-pasos' } }],
+              },
+              {
+                label: 'Comandos',
+                items: [{ autogenerate: { directory: 'cursos/docker/comandos' } }],
+              },
+              {
+                label: 'Dockerfile y Proyectos',
+                items: [{ autogenerate: { directory: 'cursos/docker/dockerfile-y-proyectos' } }],
+              },
+            ],
+          },
+          {
+            label: 'Git y GitHub',
+            link: `${base}/cursos/github/fundamentos/01-introduccion-y-configuracion/`,
+            icon: 'github',
+            items: [
+                {
+                label: 'Fundamentos de Git',
+                items: [{ autogenerate: { directory: 'cursos/github/fundamentos'} }],
+              },
+              {
+                label: 'Ramas y Conflictos',
+                items: [{ autogenerate: { directory: 'cursos/github/ramas-y-trabajo-local' } }],
+              },
+              {
+                label: 'Remotos y Seguridad',
+                items: [{ autogenerate: { directory: 'cursos/github/github-remoto-y-seguridad' } }],
+              },
+              {
+                label: 'Colaboración y Projects',
+                items: [{ autogenerate: { directory: 'cursos/github/colaboracion-y-proyectos' } }],
+              },
+              {
+                label: 'Docs y Automatización',
+                items: [{ autogenerate: { directory: 'cursos/github/documentacion-y-automatizacion' } }],
+              },
+            ],
+          },
+        ]),
+      ],
+    }),
+  ],
+});

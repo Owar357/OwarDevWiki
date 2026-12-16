@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  titulo: string;
+  fecha: string;
+  horas: number;
+  imagen: ImageMetadata;
+  enlace?: string;
+}
+
+const { titulo, fecha, horas, imagen, enlace = 'https://platzi.com/@bart89761/' } = Astro.props;
+---
+
+<article class="cert">
+  <a href={imagen.src} target="_blank" rel="noopener">
+    <Image src={imagen} alt={`Certificado del curso de ${titulo}`} width={800} />
+  </a>
+  <div class="info">
+    <p class="titulo">{titulo}</p>
+    <p class="detalle">{fecha} · {horas} horas</p>
+    <a href={enlace} target="_blank" rel="noopener">Ver en Platzi →</a>
+  </div>
+</article>
+
+<style>
+  .cert {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-bg-nav);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .cert:hover {
+    transform: translateY(-4px);
+    border-color: #8b4dff;
+    box-shadow: 0 0 24px rgba(139, 77, 255, 0.35);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .info {
+    margin: 0;
+    padding: 1rem 1.25rem;
+  }
+
+  .titulo {
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .detalle {
+    margin-top: 0.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+</style>

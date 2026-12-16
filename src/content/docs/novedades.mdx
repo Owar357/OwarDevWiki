@@ -1,0 +1,34 @@
+---
+title: Novedades
+description: Historial de cambios del sitio
+template: splash
+---
+
+import { Badge } from '@astrojs/starlight/components';
+import Cambio from '../../components/Cambio.astro';
+import Stars from '../../components/Stars.astro';
+
+<Stars />
+
+<Cambio fecha="13 de diciembre de 2026" hora="11:45 p. m." titulo="Proyectos y certificados" nueva>
+  <Badge text="Agregado" variant="success" />
+
+  - Sección "Dockerfile y proyectos" en Docker
+  - Primer proyecto: sitio web frontend con Nginx
+  - Página de certificados
+
+  <Badge text="Cambiado" variant="note" />
+
+  - Botones de la portada con colores propios
+</Cambio>
+
+<Cambio fecha="12 de diciembre de 2026" hora="3:00 p. m." titulo="Arranca la wiki">
+  <Badge text="Agregado" variant="success" />
+
+  - Banner y fondo animado en la portada
+  - Sección de Docker con sus primeros apuntes
+  - Colores propios para Docker
+  - Modificación al diseño predeterminado de starlight 
+</Cambio>
+
+[← Volver al inicio](/)
