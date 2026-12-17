@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
-const base = '/OwarDevWiki';
 
 export default defineConfig({
   site: 'https://owar357.github.io',
@@ -27,7 +26,7 @@ export default defineConfig({
         starlightSidebarTopics([
           {
             label: 'Docker',
-            link: `${base}/cursos/docker/primeros-pasos/01-que-es/`,
+            link: `/cursos/docker/primeros-pasos/01-que-es/`,
             icon: 'seti:docker',
             items: [
               {
@@ -46,7 +45,7 @@ export default defineConfig({
           },
           {
             label: 'Git y GitHub',
-            link: `${base}/cursos/github/fundamentos/01-introduccion-y-configuracion/`,
+            link: `/cursos/github/fundamentos/01-introduccion-y-configuracion/`,
             icon: 'github',
             items: [
                 {
