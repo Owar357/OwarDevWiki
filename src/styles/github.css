@@ -1,0 +1,44 @@
+/* Se activa solo cuando la página abierta en el sidebar es de Git y GitHub */
+:root:has(a[aria-current='page'][href*='/cursos/github/']) {
+  --sl-color-accent-low: #2a1b4d;
+  --sl-color-accent: #8957e5;
+  --sl-color-accent-high: #d2b8ff;
+
+  /* Línea morada bajo la barra superior */
+  header.header {
+    border-bottom: 2px solid #8957e5;
+  }
+
+  /* Menú lateral con un tinte morado */
+  .sidebar-pane {
+    background-image: linear-gradient(180deg, rgba(137, 87, 229, 0.14), transparent 60%);
+  }
+
+  /* Resplandor suave detrás del contenido */
+  .main-frame {
+    background-image: radial-gradient(ellipse at top, rgba(137, 87, 229, 0.12), transparent 55%);
+  }
+
+  /* Título principal */
+  h1#_top {
+    color: var(--sl-color-accent-high);
+  }
+
+  /* Barra morada junto a cada subtítulo */
+  .sl-markdown-content h2 {
+    border-inline-start: 4px solid #8957e5;
+    padding-inline-start: 0.75rem;
+  }
+
+  /* Bloques de código */
+  .expressive-code pre {
+    border-color: rgba(137, 87, 229, 0.45);
+  }
+}
+
+/* Colores para el tema claro */
+:root[data-theme='light']:has(a[aria-current='page'][href*='/cursos/github/']) {
+  --sl-color-accent-low: #ece0ff;
+  --sl-color-accent: #6e40c9;
+  --sl-color-accent-high: #3b1f7a;
+}

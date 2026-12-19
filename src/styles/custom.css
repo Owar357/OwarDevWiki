@@ -91,9 +91,9 @@
   transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
 }
 
-/* Segunda tarjeta (Laravel) en rojo */
+/* Segunda tarjeta (GitHub) en Verde */
 .hub .card:nth-child(2) {
-  --tono: 255, 45, 32;
+  --tono: 137, 87, 229;
 }
 
 .hub .card:hover {

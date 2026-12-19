@@ -21,6 +21,7 @@ export default defineConfig({
         '@fontsource/jetbrains-mono/400.css',
         './src/styles/custom.css',
         './src/styles/docker.css',
+        './src/styles/github.css',
       ],
       plugins: [
         starlightSidebarTopics([
