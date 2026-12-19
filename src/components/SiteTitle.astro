@@ -1,37 +1,60 @@
 ---
 import '@fontsource/plus-jakarta-sans/700.css';
+import { Image } from 'astro:assets';
+import icono from '../assets/owardev-neon-64.png';
 
 const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<a href={siteTitleHref} class="site-title" translate="no">OwarDev<span>Wiki</span></a>
+<a href={siteTitleHref} class="site-title" translate="no">
+  <Image src={icono} width={128} height={128} alt="" />
+  <span class="texto">Owar<span class="dev">Dev</span></span>
+</a>
 
 <style>
   .site-title {
+    --tam: 56px; 
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 100%;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: var(--sl-text-h3);
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.3;
+    line-height: 1;
     text-decoration: none;
     white-space: nowrap;
     color: var(--sl-color-white); /* Owar */
   }
 
+  /* El ícono (Image es un componente, por eso :global) */
+  .site-title :global(img) {
+    display: block;
+    flex: none;
+    width: var(--tam);
+    height: var(--tam);
+    object-fit: contain;
+  }
+
   /* Dev en degradado morado */
-  span {
+  .dev {
     background: linear-gradient(90deg, #8b4dff, #5169f6);
     background-clip: text;
     color: transparent;
   }
 
-  /* Línea debajo, como en el banner */
-  .site-title::after {
+  /* Línea debajo del texto, como en el banner */
+  .texto {
+    position: relative;
+  }
+
+  .texto::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -0.15rem;
+    bottom: -0.3rem;
     width: 60%;
     height: 2px;
     background: linear-gradient(90deg, #8b4dff, #5169f6, transparent);

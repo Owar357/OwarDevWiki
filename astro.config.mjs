@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'OwarDev Wiki',
+      favicon: '/favicon.png',
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
       },
