@@ -1,6 +1,6 @@
 ---
 title: ¿Qué es Docker y cómo funciona?
-description: Conceptos clave, diferencia entre imagen y contenedor, y flujo fundamental de trabajo.
+description: Conceptos clave, diferencia entre imagen y contenedor, y flujo fundamental de trabajo, BuildKit y comparativa con git y gestores de paquetes
 sidebar:
   order: 1
 ---
@@ -43,3 +43,29 @@ La diferencia principal radica en el nivel de virtualización y el consumo de re
 ## 4. Docker Hub
 
 Es el registro oficial en la nube (`https://docker.com`) donde se alojan imágenes públicas y privadas. Permite descargar imágenes oficiales listas para producción (como `nginx`, `node`, `python`, `postgres`) o almacenar imágenes personalizadas para compartirlas con otros entornos.
+
+---
+
+## 5. Conceptos Internos Clave 
+
+Comparativa: Docker vs. GIT vs. Gestores de Paquetes
+
+| Herramienta | Responsabilidad principal |
+| --- | --- |
+| Git / GitHub | Controla versiones del código fuente. |
+| Gestores de paquetes (npm, Composer, pip, Conda) | Resuelven librerías y dependencias dentro de un lenguaje o entorno virtual. |
+| Docker | Empaqueta código, dependencias y sistema operativo en una imagen portable e inmutable. |
+
+:::note[BuildKit: ¿Por qué cambia el IMAGE ID con el mismo Dockerfile?]
+En versiones modernas de Docker, el motor BuildKit sella cada construcción con la marca de tiempo (CreatedAt). Aunque todas las capas provengan de la caché (CACHED), el hash SHA-256 de la configuración cambia y genera un IMAGE ID distinto.
+
+Esto no duplica espacio en disco: las imágenes siguen compartiendo las mismas capas físicas. Para confirmarlo, ejecutar:
+
+Bash
+docker inspect <IMAGE_ID>
+y comparar el campo "Created".
+:::
+
+:::tip[Etiquetas (tags) vs. Copias físicas]
+Ejecutar docker image tag no clona ni duplica una imagen en disco; crea un alias que apunta al mismo IMAGE ID y a las mismas capas subyacentes.
+:::

@@ -1,0 +1,565 @@
+---
+export interface LinkItem {
+  label: string;
+  href: string;
+  hint?: string;
+}
+
+export interface BranchItem {
+  condition: string;
+  result: string;
+  href?: string;
+  hint?: string;
+  tone?: 'normal' | 'decision' | 'error' | 'ok';
+}
+
+export interface StepItem {
+  step: number;
+  title: string;
+  summary?: string;
+  badge?: string;
+  category?: 'diagnostico' | 'bifurcacion' | 'build' | 'debug' | 'produccion';
+  detailsTitle?: string;
+  detailsBody?: string;
+  branches?: BranchItem[];
+  links?: LinkItem[];
+}
+
+interface Props {
+  storageKey?: string;
+  steps: StepItem[];
+}
+
+const { storageKey = 'docker-roadmap-progress', steps } = Astro.props;
+
+const filters = [
+  { id: 'all', label: 'Todos' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'bifurcacion', label: 'Bifurcación' },
+  { id: 'build', label: 'Build / Datos' },
+  { id: 'debug', label: 'Debug / Errores' },
+  { id: 'produccion', label: 'Producción' },
+];
+---
+
+<div class="tl-root" data-storage-key={storageKey}>
+  <!-- Barra superior: filtros + progreso -->
+  <div class="tl-toolbar">
+    <div class="tl-filters" role="group" aria-label="Filtrar pasos">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          class={`tl-filter-btn ${i === 0 ? 'is-active' : ''}`}
+          data-filter={f.id}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="tl-progress-wrap">
+      <span class="tl-progress-text" data-progress-text>0 / {steps.length}</span>
+      <button type="button" class="tl-reset-btn" data-reset title="Reiniciar checklist">
+        Reiniciar
+      </button>
+    </div>
+  </div>
+
+  <!-- Línea de tiempo en zigzag -->
+  <div class="tl-wrapper">
+    {steps.map((item, idx) => (
+      <div
+        class={`tl-row ${idx % 2 === 0 ? 'is-right' : 'is-left'}`}
+        data-step={item.step}
+        data-category={item.category ?? 'all'}
+      >
+        <button
+          type="button"
+          class="tl-dot"
+          data-dot={item.step}
+          title="Marcar paso como completado"
+          aria-label={`Marcar paso ${item.step} como completado`}
+        >
+          <span class="tl-dot-num">{item.step}</span>
+          <span class="tl-dot-check">✓</span>
+        </button>
+
+        <div class="tl-connector" aria-hidden="true"></div>
+
+        <article class="tl-card">
+          <div class="tl-header">
+            <h3>{item.title}</h3>
+            {item.badge && <span class="tl-badge">{item.badge}</span>}
+          </div>
+
+          {item.summary && <p class="tl-summary">{item.summary}</p>}
+
+          {item.branches && item.branches.length > 0 && (
+            <div class="tl-branches">
+              {item.branches.map((b) => {
+                const toneClass = `tone-${b.tone ?? 'normal'}`;
+                return b.href ? (
+                  <a href={b.href} class={`tl-branch is-link ${toneClass}`}>
+                    <div class="tl-branch-top">
+                      <span class="tl-cond">{b.condition}</span>
+                      <span class="tl-arrow">→</span>
+                    </div>
+                    <div class="tl-branch-body">
+                      <span>{b.result}</span>
+                      {b.hint && (
+                        <span class="tl-hint"> · Ctrl+K: <code>{b.hint}</code></span>
+                      )}
+                    </div>
+                  </a>
+                ) : (
+                  <div class={`tl-branch ${toneClass}`}>
+                    <div class="tl-branch-top">
+                      <span class="tl-cond">{b.condition}</span>
+                    </div>
+                    <div class="tl-branch-body">
+                      <span>{b.result}</span>
+                      {b.hint && (
+                        <span class="tl-hint"> · Ctrl+K: <code>{b.hint}</code></span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {item.detailsBody && (
+            <details class="tl-details">
+              <summary>{item.detailsTitle ?? 'Ver comando rápido'}</summary>
+              <pre><code>{item.detailsBody}</code></pre>
+            </details>
+          )}
+
+          {item.links && item.links.length > 0 && (
+            <ul class="tl-links">
+              {item.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label} →</a>
+                  {link.hint && <span class="tl-hint"> · Ctrl+K: <code>{link.hint}</code></span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.tl-root').forEach((root) => {
+    const key = root.dataset.storageKey || 'docker-roadmap-progress';
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('.tl-row'));
+    const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.tl-filter-btn'));
+    const progressText = root.querySelector<HTMLElement>('[data-progress-text]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset]');
+
+    let completed: Set<string> = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(saved)) completed = new Set(saved.map(String));
+    } catch {
+      completed = new Set();
+    }
+
+    const syncUI = () => {
+      rows.forEach((row) => {
+        const stepId = row.dataset.step || '';
+        row.classList.toggle('is-done', completed.has(stepId));
+      });
+      if (progressText) {
+        progressText.textContent = `${completed.size} / ${rows.length}`;
+      }
+      localStorage.setItem(key, JSON.stringify(Array.from(completed)));
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('.tl-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const id = dot.dataset.dot || '';
+        if (completed.has(id)) {
+          completed.delete(id);
+        } else {
+          completed.add(id);
+        }
+        syncUI();
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      completed.clear();
+      syncUI();
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.filter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        rows.forEach((row) => {
+          const cat = row.dataset.category || 'all';
+          const show = target === 'all' || cat === target;
+          row.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+
+    syncUI();
+  });
+</script>
+
+<style>
+  .tl-root {
+    margin: 1.5rem 0 2.5rem;
+    width: 100%;
+  }
+
+  /* Barra de filtros y progreso */
+  .tl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg-nav);
+  }
+
+  .tl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tl-filter-btn {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-gray-5);
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+
+  .tl-filter-btn:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .tl-filter-btn.is-active {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    font-weight: 700;
+  }
+
+  .tl-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .tl-progress-text {
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .tl-reset-btn {
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    font-size: 0.72rem;
+  }
+
+  .tl-reset-btn:hover {
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-3);
+  }
+
+  /* Contenedor principal */
+  .tl-wrapper {
+    position: relative;
+    padding: 0.5rem 0;
+  }
+
+  .tl-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--sl-color-gray-5);
+  }
+
+  .tl-row {
+    position: relative;
+    display: flex;
+    width: 50%;
+    margin-bottom: 1.75rem;
+    transition: opacity 0.2s ease;
+  }
+
+  .tl-row.is-hidden {
+    display: none;
+  }
+
+  .tl-row.is-right {
+    left: 50%;
+    padding-left: 2.25rem;
+    justify-content: flex-start;
+  }
+
+  .tl-row.is-left {
+    left: 0;
+    padding-right: 2.25rem;
+    justify-content: flex-end;
+  }
+
+  /* Conector horizontal entre el círculo y la tarjeta */
+  .tl-connector {
+    position: absolute;
+    top: 2rem;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--sl-color-gray-5);
+    z-index: 1;
+    transition: background 0.2s ease;
+  }
+
+  .tl-row.is-right .tl-connector { left: 1rem; }
+  .tl-row.is-left .tl-connector { right: 1rem; }
+
+  .tl-row:hover .tl-connector,
+  .tl-row.is-done .tl-connector {
+    background: var(--sl-color-accent);
+  }
+
+  /* Círculo / Checklist */
+  .tl-dot {
+    cursor: pointer;
+    position: absolute;
+    top: 1rem;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    box-shadow: 0 0 0 4px var(--sl-color-bg);
+    z-index: 2;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .tl-dot:hover {
+    transform: scale(1.1);
+  }
+
+  .tl-dot-check { display: none; }
+
+  .tl-row.is-done .tl-dot {
+    background: #22c55e;
+    color: #052e16;
+  }
+  .tl-row.is-done .tl-dot-num { display: none; }
+  .tl-row.is-done .tl-dot-check { display: inline; font-size: 1rem; }
+
+  .tl-row.is-right .tl-dot { left: -1rem; }
+  .tl-row.is-left .tl-dot { right: -1rem; }
+
+  /* Tarjeta */
+  .tl-card {
+    width: 100%;
+    padding: 1rem 1.15rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg-nav);
+    transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .tl-row.is-done .tl-card {
+    border-color: rgba(34, 197, 94, 0.45);
+    opacity: 0.85;
+  }
+
+  .tl-card:hover {
+    border-color: var(--sl-color-accent);
+    transform: translateY(-2px);
+  }
+
+  .tl-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-card h3 {
+    margin: 0 !important;
+    font-size: 0.98rem;
+    color: var(--sl-color-white);
+    line-height: 1.3;
+  }
+
+  .tl-badge {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-2);
+    white-space: nowrap;
+  }
+
+  .tl-summary {
+    margin: 0 0 0.65rem 0 !important;
+    font-size: 0.83rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.4;
+  }
+
+  /* Ramas / Bifurcaciones cliqueables con semáforo */
+  .tl-branches {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+  }
+
+  .tl-branch {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.45rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    border-left: 3px solid var(--sl-color-accent);
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .tl-branch.tone-ok { border-left-color: #22c55e; }
+  .tl-branch.tone-decision { border-left-color: #eab308; }
+  .tl-branch.tone-error { border-left-color: #ef4444; }
+  .tl-branch.tone-normal { border-left-color: var(--sl-color-accent); }
+
+  .tl-branch.is-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--sl-color-gray-5);
+    transform: translateX(2px);
+  }
+
+  .tl-branch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tl-cond {
+    font-weight: 700;
+    color: var(--sl-color-white);
+    font-size: 0.79rem;
+  }
+
+  .tl-arrow {
+    color: var(--sl-color-text-accent);
+    font-weight: 700;
+  }
+
+  .tl-branch-body {
+    color: var(--sl-color-gray-2);
+    line-height: 1.38;
+  }
+
+  /* Acordeón opcional */
+  .tl-details {
+    margin-top: 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .tl-details summary {
+    cursor: pointer;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .tl-details pre {
+    margin: 0.4rem 0 0;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.4rem;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 0.76rem;
+    overflow-x: auto;
+  }
+
+  .tl-links {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+  }
+
+  .tl-links a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .tl-links a:hover { text-decoration: underline; }
+
+  .tl-hint {
+    color: var(--sl-color-gray-3);
+    font-size: 0.74rem;
+  }
+
+  /* Responsive móvil */
+  @media (max-width: 768px) {
+    .tl-wrapper::before { left: 1rem; }
+    .tl-row,
+    .tl-row.is-left,
+    .tl-row.is-right {
+      width: 100%;
+      left: 0;
+      padding-left: 3rem;
+      padding-right: 0;
+      justify-content: flex-start;
+    }
+    .tl-row.is-left .tl-dot,
+    .tl-row.is-right .tl-dot {
+      left: 0;
+      right: auto;
+    }
+    .tl-row.is-left .tl-connector,
+    .tl-row.is-right .tl-connector {
+      left: 2rem;
+      right: auto;
+      width: 1rem;
+    }
+  }
+</style>

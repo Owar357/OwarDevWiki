@@ -1,51 +1,62 @@
 ---
 title: Sistema, ayuda y limpieza
-description: Comandos de diagnóstico, documentación integrada y liberación de espacio en disco.
+description: "Comandos rápidos para ver mi versión de Docker, revisar cuánto espacio está ocupando y limpiar basura sin borrar mis datos."
 sidebar:
   order: 1
 ---
 
-## 1. Diagnóstico y documentación
+## 1. Diagnóstico y ayuda rápida
 
-* **Verificar versión instalada:**
-  ```bash
-  docker --version
-  ```
+| Comando | ¿Para qué me sirve? |
+| :--- | :--- |
+| `docker --version` | Ver qué versión de Docker tengo instalada. |
+| `docker info` | Revisar si el motor está corriendo bien, cuánta CPU/RAM usa y cuántos contenedores e imágenes tengo. |
+| `docker --help` | Listar todos los comandos disponibles si se me olvidó alguno. |
+| `docker <comando> --help` | Ver todas las flags de un comando específico (ej. `docker build --help`, `docker run --help`). |
 
-* **Consultar estado del motor (CPU, RAM, contenedores activos e imágenes):**
-  ```bash
-  docker info
-  ```
+```bash
+# Verificar versión instalada
+docker --version
 
-* **Listar todos los comandos disponibles:**
-  ```bash
-  docker --help
-  ```
+# Estado del motor (CPU, RAM, contenedores activos e imágenes)
+docker info
 
-* **Consultar opciones de un comando específico:**
-  ```bash
-  docker build --help
-  docker run --help
-  ```
+# Ayuda general o de un comando en particular
+docker --help
+docker build --help
+docker run --help
+```
 
----
+## 2. Limpieza de disco (cuando Docker se come mi espacio)
+Con el tiempo se acumulan imágenes `<none>`, contenedores viejos detenidos y caché de builds. Primero puedo ver cuánto espacio está ocupando todo y luego limpiar según qué tan agresivo quiera ser:
 
-## 2. Limpieza de disco (Troubleshooting)
+``` bash
+# Ver cuánto espacio en disco están usando mis imágenes, contenedores, volúmenes y caché
+docker system df
+```
 
-Cuando se acumulan imágenes sin etiqueta (`<none>`), contenedores detenidos o caché innecesaria:
+| Comando | ¿Qué borra? | Nivel de riesgo |
+| :--- | :--- | :--- |
+| `docker image prune` | Solo imágenes huérfanas (`<none>`) sin etiqueta ni uso. | Seguro |
+| `docker container prune` | Todos los contenedores que ya están detenidos. | Seguro |
+| `docker volume prune` | Volúmenes huérfanos que ningún contenedor está usando. | Ojo: revisar antes de confirmar si no necesito algún respaldo. |
+| `docker system prune` | Contenedores detenidos + redes sin uso + imágenes huérfanas (`<none>`). | Seguro (no toca mis volúmenes ni imágenes en uso). |
+| `docker system prune -a` | Todo lo anterior + cualquier imagen descargada que no tenga un contenedor corriendo en ese momento. | Medio: me tocará volver a descargar imágenes la próxima vez que levante otro proyecto. |
 
-* **Eliminar únicamente imágenes huérfanas (`<none>`):**
-  ```bash
-  docker image prune
-  ```
+```bash
+# Limpiar solo imágenes huérfanas (<none>)
+docker image prune
 
-* **Eliminar todos los contenedores detenidos:**
-  ```bash
-  docker container prune
-  ```
+# Borrar contenedores detenidos
+docker container prune
 
-* **Limpieza profunda (borra contenedores detenidos, redes sin uso e imágenes huérfanas):**
-  ```bash
-  docker system prune
-  ```
-  *(Nota: Añadir `-a` elimina también imágenes descargadas que no estén asociadas a ningún contenedor activo).*
+# Limpieza general segura (contenedores detenidos, redes e imágenes huérfanas)
+docker system prune
+
+# Limpieza profunda (incluye imágenes sin contenedor activo)
+docker system prune -a
+```
+
+:::caution[Ojo con mis volúmenes (bases de datos)]
+docker system prune y docker system prune -a NO borran mis volúmenes (las tablas de mi BD siguen a salvo). Solo si le agrego --volumes se borrarán los volúmenes que no estén en uso.
+:::

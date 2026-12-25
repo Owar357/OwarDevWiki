@@ -1,67 +1,68 @@
 ---
 title: Despliegue de sitio web estático con Nginx
-description: Creación de un Dockerfile con nginx:alpine para empaquetar y servir archivos estáticos (HTML/CSS/JS).
+description: "Cómo crear un Dockerfile con nginx:alpine para empaquetar y servir un frontend o sitio estático (HTML/CSS/JS) en Docker."
 sidebar:
   order: 1
 ---
 
-## 1. Preparación del entorno en VS Code
+## 1. Preparación rápida en VS Code
 
-* **Extensión recomendada:** Instalar la extensión oficial **Docker** (de Microsoft) para obtener autocompletado y resaltado de sintaxis.
-* **Nombre y ubicación:** Crear un archivo llamado exactamente **`Dockerfile`** (sin extensiones como `.txt` o `.docker`) en la **carpeta raíz** del proyecto.
+* **Extensión:** Instalar la extensión oficial **Docker** (de Microsoft) para tener autocompletado y colores en la sintaxis.
+* **Archivo:** Crear un archivo llamado exactamente **`Dockerfile`** (sin `.txt` ni ninguna extensión) en la **raíz** del proyecto.
 
-:::note[Alcance de esta receta]
-Este flujo con **Nginx** aplica específicamente para **Frontend / sitios estáticos** (HTML, CSS, JS compilado), ya que Nginx sirve archivos listos sin ejecutar lógica de servidor. Para proyectos Backend (PHP/Laravel, C#, Java) se requieren instrucciones adicionales.
+:::note[¿Para qué proyectos me sirve esta receta?]
+Solo para **Frontend / sitios estáticos** (HTML, CSS y JS ya compilado). Nginx se limita a entregar archivos listos al navegador; no ejecuta código de servidor. Para backends (PHP/Laravel, Node, Python, Java) necesito otras recetas.
 :::
 
 ---
 
-## 2. Estructura del `Dockerfile`
+## 2. El `Dockerfile` (siempre lleva `COPY`)
 
 ```dockerfile
-# 1. IMAGEN BASE
-# Descarga el servidor web Nginx en su variante 'alpine' (Linux ultraligero).
+# 1. Imagen base: Nginx sobre Alpine (Linux ultraligero)
 FROM nginx:alpine
 
-# 2. COPIAR ARCHIVOS AL CONTENEDOR
-# Sintaxis: COPY <origen_en_host> <destino_en_contenedor>
-# - Origen (.): Todo el contenido de la carpeta raíz donde reside el Dockerfile.
-# - Destino (/usr/share/nginx/html): Ruta por defecto donde Nginx busca el archivo 'index.html'.
+# 2. Copiar todo mi proyecto a la carpeta donde Nginx busca el index.html
+# COPY <carpeta_en_mi_PC> <carpeta_dentro_del_contenedor>
 COPY . /usr/share/nginx/html
 ```
 
-*(Nota: Si existe un archivo `.dockerignore` en la raíz, Docker omitirá automáticamente los archivos o carpetas listados allí al ejecutar `COPY`).*
+:::tip
+Si tengo un archivo .dockerignore en la raíz, Docker ignora automáticamente todo lo que liste ahí (como .git, node_modules, etc.) al ejecutar COPY.
+:::
 
----
-
-## 3. Construcción y ejecución
-
-### Paso 1: Construir y etiquetar la imagen
-Desde la terminal ubicada en la raíz del proyecto (donde está el `Dockerfile`):
+## 3. Construir y levantar el contenedor
+Desde la terminal ubicada en la raíz del proyecto (donde está el Dockerfile):
 
 ```bash
+# 1. Construir y etiquetar la imagen (el punto final '.' es obligatorio)
 docker build -t sitio_web:latest .
-```
 
-### Paso 2: Levantar el servidor web
-Ejecutar el contenedor mapeando el puerto `8080` local al puerto `80` interno de Nginx:
-
-```bash
+# 2. Levantar el servidor web (puerto 8080 de mi PC -> puerto 80 de Nginx)
 docker run -d --rm -p 8080:80 --name web sitio_web:latest
 ```
 
-* **Acceso en navegador:** `http://localhost:8080`
-* **Detener el servidor:** `docker stop web` *(al incluir `--rm`, el contenedor se elimina automáticamente al detenerse)*.
+- Ver en mi navegador: http://localhost:8080
 
----
+- Apagarlo: docker stop web (como lleva --rm, se borra solo al detenerse).
 
-## 4. Verificación y diagnóstico
+:::tip[Si solo estoy editando HTML/CSS en local]
+En lugar de repetir docker build cada vez que guardo un cambio, le enchufo un Bind Mount al levantar el contenedor (el COPY del Dockerfile no lo quito)
+:::
 
-* **Confirmar que los archivos se copiaron correctamente dentro del contenedor:**
-  ```bash
-  docker exec -it web sh
-  ```
-  *(Dentro de la consola del contenedor, ejecutar `ls /usr/share/nginx/html` para comprobar que `index.html` esté presente y salir con `exit`)*.
+```bash
+docker run -d --rm -p 8080:80 -v "C:/ruta/a/mi/sitio:/usr/share/nginx/html" --name web sitio_web:latest
+```
 
-* **Si la imagen quedó sin nombre (`<none>`) por omitir `-t`:**
-  Listar imágenes ocultas con `docker images -a`, eliminar por ID con `docker rmi -f <ID>` o limpiar huérfanas con `docker image prune` *(ojo con la ortografía: `image`, no `iamge`)*.
+## 4. Comprobar que todo quedó bien
+- Entrar al contenedor para ver si se copiaron mis archivos:
+
+```bash
+docker exec -it web sh
+```
+
+- Adentro corro `ls /usr/share/nginx/html` para revisar que esté mi `index.html`, y salgo con `exit`.
+
+- Si olvidé el `-t` y me quedó una imagen `<none>`:
+  La veo con `docker images -a`, la borro con `docker rmi -f <ID>` o limpio todas las huérfanas con `docker image prune`.
+

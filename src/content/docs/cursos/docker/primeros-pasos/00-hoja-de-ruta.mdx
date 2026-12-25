@@ -1,0 +1,102 @@
+---
+title: Hoja de ruta Docker (de cero a producción)
+description: "Diagrama de flujo interactivo con filtros, checklist persistente y bifurcaciones directas a toda la biblioteca."
+sidebar:
+  order: 0
+---
+
+import TimelineRoadmap from '../../../../../components/TimelineRoadmap.astro';
+
+**Mi mapa interactivo.** Haz clic en cualquier **rama** para saltar al capítulo, o haz clic en el **número del círculo** para marcar ese paso como completado (se guarda en tu navegador).
+
+<TimelineRoadmap
+  storageKey="docker-roadmap-v1"
+  steps={[
+    {
+      step: 1,
+      title: '¿Tengo Docker listo y limpio?',
+      badge: 'Diagnóstico',
+      category: 'diagnostico',
+      detailsTitle: 'Comandos rápidos de diagnóstico',
+      detailsBody: 'docker --version\ndocker info\ndocker system df\ndocker system prune',
+      branches: [
+        { tone: 'error', condition: 'NO lo tengo instalado', result: 'Sigo la guía de instalación.', href: '/OwarDevWiki/cursos/docker/primeros-pasos/02-instalacion/' },
+        { tone: 'normal', condition: 'Sí, pero quiero ver estado / espacio', result: 'Reviso versión, motor o uso docker system df.', href: '/OwarDevWiki/cursos/docker/comandos/01-sistema-y-ayuda/', hint: 'system df' },
+        { tone: 'decision', condition: 'Disco lleno de basura vieja', result: 'Uso system prune (NO borra mis volúmenes).', href: '/OwarDevWiki/cursos/docker/comandos/01-sistema-y-ayuda/', hint: 'prune' },
+      ],
+    },
+    {
+      step: 2,
+      title: '¿Qué tipo de proyecto voy a levantar?',
+      badge: 'Bifurcación',
+      category: 'bifurcacion',
+      branches: [
+        { tone: 'normal', condition: 'Solo Frontend (HTML/CSS/JS)', result: 'Un Dockerfile con nginx:alpine.', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/01-sitio-web-nginx-frontend/' },
+        { tone: 'normal', condition: 'Solo Backend / API (Python, Node, PHP)', result: 'Dockerfile con caché por capas y .dockerignore.', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/02-dockerfile-backends/' },
+        { tone: 'ok', condition: 'Fullstack (Front + API + BD)', result: 'Un solo compose.yaml en la raíz y un Dockerfile por carpeta.', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/03-compose-fullstack/' },
+      ],
+    },
+    {
+      step: 3,
+      title: '¿Ya tengo la imagen o toca construirla?',
+      badge: 'Build / Pull',
+      category: 'build',
+      detailsTitle: 'Recordatorio de caché en Dockerfile',
+      detailsBody: '1. COPY package*.json ./ (o requirements.txt)\n2. RUN npm ci (queda en caché)\n3. COPY . . (NUNCA lo quito)',
+      branches: [
+        { tone: 'normal', condition: 'Voy a usar una oficial (Postgres, Nginx)', result: 'La bajo con docker pull (-alpine para ahorrar peso).', href: '/OwarDevWiki/cursos/docker/comandos/02-imagenes/', hint: 'docker pull' },
+        { tone: 'ok', condition: 'Es mi propio proyecto', result: 'Pongo COPY . . en el Dockerfile y corro docker build -t.', href: '/OwarDevWiki/cursos/docker/comandos/02-imagenes/', hint: 'docker build' },
+        { tone: 'error', condition: 'Me quedó una imagen <none>', result: 'Olvidé el -t; la borro con docker image prune.', href: '/OwarDevWiki/cursos/docker/comandos/02-imagenes/', hint: 'image prune' },
+      ],
+    },
+    {
+      step: 4,
+      title: '¿Necesito guardar datos o programar en vivo?',
+      badge: 'Persistencia',
+      category: 'build',
+      summary: 'Se conecta al levantar el contenedor (-v o compose.yaml), NUNCA en el Dockerfile.',
+      branches: [
+        { tone: 'decision', condition: 'Quiero editar código sin hacer docker build', result: 'Bind Mount (./carpeta:/app). Sirve para front y back.', href: '/OwarDevWiki/cursos/docker/comandos/05-volumenes/', hint: 'Bind Mount' },
+        { tone: 'ok', condition: 'Tengo BD o subidas de usuarios (PDF/fotos)', result: 'Named Volume (datos_db:/ruta). Sobrevive si borro el contenedor.', href: '/OwarDevWiki/cursos/docker/comandos/05-volumenes/', hint: 'Named Volume' },
+        { tone: 'error', condition: 'Ya está corriendo y olvidé poner -v', result: 'No se agrega en caliente: docker rm -f y vuelvo a levantar.', href: '/OwarDevWiki/cursos/docker/comandos/05-volumenes/' },
+      ],
+    },
+    {
+      step: 5,
+      title: '¿Cómo se conectan los puertos y contenedores?',
+      badge: 'Redes',
+      category: 'bifurcacion',
+      branches: [
+        { tone: 'normal', condition: 'Entrar desde mi navegador', result: 'Uso localhost:PUERTO_HOST (ej. 8080:80 o 5000:5000).', href: '/OwarDevWiki/cursos/docker/comandos/06-redes/' },
+        { tone: 'ok', condition: 'Comunicar Front ↔ API ↔ BD', result: 'NUNCA uso localhost. Uso el nombre del servicio (http://backend:5000).', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/03-compose-fullstack/' },
+        { tone: 'error', condition: 'Mi API no responde desde fuera', result: 'Reviso que escuche en 0.0.0.0 y no en 127.0.0.1.', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/02-dockerfile-backends/', hint: '0.0.0.0' },
+      ],
+    },
+    {
+      step: 6,
+      title: 'Levantar, ¿y si algo falla?',
+      badge: 'Run / Debug',
+      category: 'debug',
+      detailsTitle: 'Kit de emergencia',
+      detailsBody: 'docker compose up -d --build\ndocker logs -f <nombre>\ndocker exec -it <nombre> sh\ndocker inspect <nombre>',
+      branches: [
+        { tone: 'ok', condition: 'Todo bien (1 contenedor / Compose)', result: 'docker run -d ... o docker compose up -d --build.', href: '/OwarDevWiki/cursos/docker/comandos/03-contenedores/', hint: 'docker run' },
+        { tone: 'error', condition: 'La app da error 500 o se apaga sola', result: 'Veo la salida en vivo con docker logs -f.', href: '/OwarDevWiki/cursos/docker/comandos/03-contenedores/', hint: 'docker logs -f' },
+        { tone: 'decision', condition: 'Entrar a revisar archivos o correr migraciones', result: 'Me meto con docker exec -it <cont> sh/bash.', href: '/OwarDevWiki/cursos/docker/comandos/03-contenedores/', hint: 'docker exec' },
+        { tone: 'normal', condition: 'Dudo de la IP, variables o volúmenes', result: 'Saco la radiografía con docker inspect.', href: '/OwarDevWiki/cursos/docker/comandos/03-contenedores/', hint: 'docker inspect' },
+      ],
+    },
+    {
+      step: 7,
+      title: '¿Pasar a producción o compartirlo?',
+      badge: 'Final',
+      category: 'produccion',
+      branches: [
+        { tone: 'ok', condition: 'Subir a producción', result: 'Quito los Bind Mounts del compose.yaml y dejo los Named Volumes. El COPY se queda intacto.', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/03-compose-fullstack/' },
+        { tone: 'decision', condition: 'Aislar la API por seguridad', result: 'Quito ports: del backend y uso Nginx como Reverse Proxy.', href: '/OwarDevWiki/cursos/docker/dockerfile-y-proyectos/03-compose-fullstack/' },
+        { tone: 'normal', condition: 'Compartir por la nube (Docker Hub)', result: 'docker login + docker push usuario/imagen:tag.', href: '/OwarDevWiki/cursos/docker/comandos/02-imagenes/#5-registros-remotos-y-publicación-en-docker-hub', hint: 'docker push' },
+        { tone: 'normal', condition: 'Pasarlo por USB sin internet', result: 'docker save -o archivo.tar y docker load -i archivo.tar.', href: '/OwarDevWiki/cursos/docker/comandos/02-imagenes/#6-exportación-e-importación-sin-conexión-saveload-y-exportimport', hint: 'docker save' },
+      ],
+    },
+  ]}
+/>
