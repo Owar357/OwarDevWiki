@@ -1,6 +1,10 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
+import starlightLinksValidator from 'starlight-links-validator';
+import starlightTags from 'starlight-tags';
+import codeblocks from 'starlight-codeblocks';
+
 
 export default defineConfig({
   site: 'https://owar357.github.io',
@@ -24,7 +28,12 @@ export default defineConfig({
         './src/styles/docker.css',
         './src/styles/github.css',
       ],
-      plugins: [
+      plugins: [starlightLinksValidator({
+      exclude: ['/tags/', '/tags/**'],
+      errorOnLocalLinks: false,
+      }),
+      starlightTags(),
+      codeblocks(),
         starlightSidebarTopics([
           {
             label: 'Docker',
@@ -72,7 +81,7 @@ export default defineConfig({
               },
             ],
           },
-        ]),
+        ], { exclude: ['/tags', '/tags/**'] }),
       ],
     }),
   ],

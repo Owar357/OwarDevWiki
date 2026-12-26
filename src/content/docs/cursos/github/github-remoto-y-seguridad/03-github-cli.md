@@ -32,7 +32,7 @@ Si el comando se ejecuta dentro de la carpeta local de un repositorio clonado, `
 ### Autenticación y ayuda
 ```bash
 gh auth status                        # Verifica la cuenta y permisos activos
-gh auth logout                        # Cierra la sesión en la terminal
+gh auth logout                        # [!code warning] Cierra la sesión en la terminal
 gh help <comando>                     # Muestra la ayuda detallada de un subcomando
 ```
 
@@ -53,7 +53,7 @@ gh issue close <numero>               # Cierra un issue por su identificador
 gh pr list                            # Lista los Pull Requests abiertos
 gh pr create                          # Inicia el asistente para crear un PR
 gh pr checkout <numero>               # Descarga y cambia localmente a la rama del PR
-gh pr merge <numero>                  # Fusiona un Pull Request aprobado
+gh pr merge <numero>                  # [!code warning] Fusiona un Pull Request aprobado
 ```
 
 ### GitHub Actions

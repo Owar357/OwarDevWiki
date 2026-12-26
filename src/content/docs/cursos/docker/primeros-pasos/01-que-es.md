@@ -1,5 +1,8 @@
 ---
 title: ¿Qué es Docker y cómo funciona?
+tags:
+  - docker
+  - basico
 description: Conceptos clave, diferencia entre imagen y contenedor, y flujo fundamental de trabajo, BuildKit y comparativa con git y gestores de paquetes
 sidebar:
   order: 1

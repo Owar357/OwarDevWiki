@@ -1,0 +1,31 @@
+tags:
+  docker:
+    label: "Docker"
+    description: "Contenedores, imágenes y Compose"
+    color: "#2496ed"
+    icon: "🐳"
+    priority: 100
+  github:
+    label: "GitHub"
+    description: "Repositorios, colaboración y automatización"
+    color: "#8957e5"
+    icon: "🐙"
+    priority: 90
+  git:
+    label: "Git"
+    description: "Control de versiones"
+    color: "#f05032"
+    icon: "🌿"
+    priority: 80
+  comandos:
+    label: "Comandos"
+    description: "Hojas rápidas para consultar"
+    color: "#f59e0b"
+    icon: "⌨️"
+    priority: 70
+  basico:
+    label: "Básico"
+    description: "Para empezar desde cero"
+    color: "#22c55e"
+    icon: "🌱"
+    priority: 60

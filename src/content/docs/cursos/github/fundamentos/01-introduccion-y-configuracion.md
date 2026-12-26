@@ -43,7 +43,7 @@ Para pasar un repositorio existente de público a privado: **Settings → Genera
 ### Archivo `.gitignore`
 Es un archivo de texto plano ubicado en la raíz del proyecto que indica a Git qué archivos o carpetas deben excluirse del seguimiento (dependencias, compilados y credenciales sensibles).
 
-```gitignore
+``gitignore
 # Dependencias y compilados (Node / .NET / PHP)
 node_modules/
 vendor/
@@ -53,6 +53,6 @@ vendor/
 # Variables de entorno y credenciales
 .env
 appsettings.json
-```
+``
 
 * **Generador automático:** Para crear plantillas completas según el lenguaje o framework (Laravel, .NET, Astro, Windows/macOS), se puede utilizar [gitignore.io (Toptal)](https://www.toptal.com/developers/gitignore) o seleccionarla al crear el repositorio en GitHub.
