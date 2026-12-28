@@ -8,6 +8,8 @@ sidebar:
   order: 1
 ---
 
+import { FileTree } from '@astrojs/starlight/components';
+
 ## 1. Gestión de Issues
 
 Un **Issue** es un registro dentro de un repositorio utilizado para reportar errores (*bugs*), solicitar nuevas funcionalidades o documentar tareas pendientes.
@@ -52,15 +54,16 @@ Un **Pull Request** es una solicitud formal para revisar e integrar los cambios 
 Permiten estructurar la información que aportan los colaboradores al crear Issues o Pull Requests, evitando descripciones incompletas.
 
 ### Estructura de directorios
-```text
-raiz-del-proyecto/
-└── .github/
-    ├── pull_request_template.md
-    └── ISSUE_TEMPLATE/
-        ├── bug_report.md
-        ├── feature_request.md
-        └── documentation.md
-```
+
+<FileTree>
+- raiz-del-proyecto/
+  - .github/
+    - pull_request_template.md
+    - ISSUE_TEMPLATE/
+      - bug_report.md
+      - feature_request.md
+      - documentation.md
+</FileTree> 
 
 ### Plantillas de Issues (`.github/ISSUE_TEMPLATE/`)
 

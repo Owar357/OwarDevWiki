@@ -4,12 +4,17 @@ import starlightSidebarTopics from 'starlight-sidebar-topics';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightTags from 'starlight-tags';
 import codeblocks from 'starlight-codeblocks';
+import mermaid from 'astro-mermaid'
 
 
 export default defineConfig({
   site: 'https://owar357.github.io',
   base: '/OwarDevWiki',
   integrations: [
+    mermaid({
+      theme:'dark',
+      autoTheme: true,
+    }),
     starlight({
       title: 'OwarDev Wiki',
       favicon: '/favicon.png',

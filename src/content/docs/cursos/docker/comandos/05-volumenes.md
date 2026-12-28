@@ -14,12 +14,16 @@ Por defecto, un contenedor es **desechable**: si lo borro o lo actualizo (`v1` �
 
 Un **volumen** NO es un servidor; es simplemente un **disco duro externo** enchufado al contenedor:
 
-```text
-  [ Contenedor PostgreSQL v1 ]  ──(enchufado)──▶  ┌───────────────────────────┐
-   (lo puedo quemar / borrar)                      │  Volumen: postgres_data   │
-                                                   │  (mis tablas y archivos   │
-  [ Contenedor PostgreSQL v2 ]  ──(enchufado)──▶  │   siguen intactos aquí)   │
-   (al conectarlo lee todo)                       └───────────────────────────┘
+```mermaid
+flowchart LR
+  A["Contenedor PostgreSQL v1<br/>(lo puedo quemar / borrar)"] -->|enchufado| V["Volumen: postgres_data<br/>(mis tablas y archivos siguen intactos aquí)"]
+  B["Contenedor PostgreSQL v2<br/>(al conectarlo lee todo)"] -->|enchufado| V
+
+  classDef contenedor fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+  classDef volumen fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#e2e8f0
+
+  class A,B contenedor
+  class V volumen
 ```
 
 Para qué me sirve en la práctica:

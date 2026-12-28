@@ -21,9 +21,18 @@ sidebar:
 
 El ciclo de trabajo en Docker se articula alrededor de tres elementos:
 
-```text
-  [ Dockerfile ]   ──( docker build )──▶   [ Imagen ]   ──( docker run )──▶   [ Contenedor ]
-    (La receta)                           (El molde)                         (App corriendo)
+```mermaid
+flowchart LR
+  A["Dockerfile<br/>(La receta)"] -->|docker build| B["Imagen<br/>(El molde)"]
+  B -->|docker run| C["Contenedor<br/>(App corriendo)"]
+
+  classDef dockerfile fill:#451a03,stroke:#f59e0b,stroke-width:2px,color:#e2e8f0
+  classDef imagen fill:#2e1065,stroke:#8b5cf6,stroke-width:2px,color:#e2e8f0
+  classDef contenedor fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+
+  class A dockerfile
+  class B imagen
+  class C contenedor
 ```
 
 | Componente | Función técnica | Analogía |

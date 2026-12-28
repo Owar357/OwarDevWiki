@@ -13,8 +13,10 @@ sidebar:
 
 El flujo de trabajo local en Git atraviesa tres estados principales antes de enviarse a un servidor remoto:
 
-```text
-  [ Directorio de trabajo ] ──( git add )──▶ [ Staging Area ] ──( git commit )──▶ [ Repositorio Local ]
+```mermaid
+flowchart LR
+  A[Directorio de trabajo] -->|git add| B[Staging Area]
+  B -->|git commit| C[Repositorio Local]
 ```
 
 ---

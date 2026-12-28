@@ -13,15 +13,27 @@ sidebar:
 
 Una red en Docker es un **cable virtual** que decide qué contenedores se pueden ver y hablar entre sí. Si dos contenedores están en la misma red, se encuentran usando su **nombre** (sin memorizar IPs).
 
-```text
-  [ Mi navegador ]
-     └── http://localhost:8080  ──▶  ┌──────────── mi_red (bridge) ────────────┐
-                                     │                                          │
-                                     │  [ api ]  ◄── http://db:5432 ──▶  [ db ] │
-                                     │                                          │
-                                     └──────────────────────────────────────────┘
-                                     
-  [ otro_contenedor ]  (fuera de 'mi_red' ──✘ NO puede ver ni tocar a 'db')
+```mermaid
+flowchart LR
+  nav["Mi navegador"] -->|http://localhost:8080| api
+
+  subgraph mi_red ["mi_red (bridge)"]
+    api["api"] <-->|http://db:5432| db["db"]
+  end
+
+  otro["otro_contenedor<br/>(fuera de 'mi_red')"] -.->|"✘ NO puede ver ni tocar a 'db'"| db
+
+  classDef externo fill:#1f2937,stroke:#9ca3af,stroke-width:2px,color:#e2e8f0
+  classDef contenedor fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+  classDef basedatos fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#e2e8f0
+  classDef aislado fill:#450a0a,stroke:#ef4444,stroke-width:2px,color:#e2e8f0
+
+  class nav externo
+  class api contenedor
+  class db basedatos
+  class otro aislado
+
+  style mi_red fill:#0f172a,stroke:#38bdf8,stroke-width:2px,stroke-dasharray: 5 5,color:#e2e8f0
 ```
 
 ### Para qué me sirve en la práctica:

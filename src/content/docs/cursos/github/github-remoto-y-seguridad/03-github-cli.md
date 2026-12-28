@@ -17,12 +17,19 @@ Es la herramienta oficial de línea de comandos de GitHub. Mientras **`git`** ge
 ## 2. Instalación y autenticación
 
 1. Descargar el instalador oficial desde [https://github.com](https://github.com) (MSI en Windows, `brew install gh` en macOS o gestor de paquetes en Linux).
-2. Verificar instalación e iniciar sesión:
+2. 
+3. Verificar instalación e iniciar sesión:
    ```bash
    gh --version
    gh auth login
    ```
-   *(Flujo recomendado: **GitHub.com → HTTPS → Yes → Login with a web browser**).*
+
+### Flujo recomendado
+
+```mermaid
+flowchart LR
+  A[GitHub.com] --> B[HTTPS] --> C[Yes] --> D[Login with a web browser]
+```
 
 ---
 

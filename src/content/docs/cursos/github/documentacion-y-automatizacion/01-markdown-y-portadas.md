@@ -13,7 +13,7 @@ sidebar:
 Además de la sintaxis básica de formato (encabezados, tablas, bloques de código), GitHub renderiza de forma nativa **diagramas Mermaid** dentro de cualquier archivo `.md` sin requerir extensiones externas.
 
 ### Ejemplo de diagrama de flujo de ramas (`gitGraph`)
-````markdown
+
 ```mermaid
 gitGraph
     commit
@@ -29,7 +29,6 @@ gitGraph
     merge develop
     commit
 ```
-````
 
 * **Herramientas de apoyo:**
   * [Markdown Guide Cheat Sheet](https://markdownguide.org): Referencia rápida de sintaxis estándar.
@@ -66,7 +65,7 @@ La pestaña **Wiki** dentro de un repositorio ofrece un espacio dedicado para do
 
 ## 4. GitHub Gist (Fragmentos de código compartibles)
 
-**GitHub Gist** (`https://github.com`) permite almacenar y compartir fragmentos de código, scripts de configuración o notas rápidas sin necesidad de crear un repositorio completo.
+**GitHub Gist** (`https://gist.github.com`) permite almacenar y compartir fragmentos de código, scripts de configuración o notas rápidas sin necesidad de crear un repositorio completo.
 
 * **Tipos de Gist:**
   * **Públicos:** Indexables y visibles para toda la comunidad.

@@ -8,19 +8,29 @@ sidebar:
   order: 3
 ---
 
+import { FileTree } from '@astrojs/starlight/components';
+
 ## 1. La idea en un diagrama (Formato API)
 
 Al levantar todos los servicios con un solo **`compose.yaml`**, Docker crea una **red privada automática** entre ellos para que se encuentren por su **nombre de servicio**:
 
-```text
-  [ Mi navegador ]
-     ├── http://localhost:8080  ──▶  [ Contenedor frontend :80 ]   (Bind Mount: ./frontend)
-     └── http://localhost:5000  ──▶  [ Contenedor backend  :5000 ] (Bind Mount: ./backend)
-                                              │
-                                              ▼  (Red interna: db:5432)
-                                     [ Contenedor db :5432 ]       (Named Volume: postgres_data)
-```
+```mermaid
+flowchart LR
+  nav["Mi navegador"]
 
+  nav -->|http://localhost:8080| front["Contenedor frontend :80<br/>(Bind Mount: ./frontend)"]
+  nav -->|http://localhost:5000| back["Contenedor backend :5000<br/>(Bind Mount: ./backend)"]
+
+  back -->|"Red interna: db:5432"| db["Contenedor db :5432<br/>(Named Volume: postgres_data)"]
+
+  classDef externo fill:#1f2937,stroke:#9ca3af,stroke-width:2px,color:#e2e8f0
+  classDef contenedor fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+  classDef basedatos fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#e2e8f0
+
+  class nav externo
+  class front,back contenedor
+  class db basedatos
+```
 Reglas rápidas para no perderme:
 
 - Desde mi navegador uso localhost y el puerto publicado (8080 o 5000).
@@ -31,14 +41,16 @@ Reglas rápidas para no perderme:
 
 ## 2. Estructura de carpetas
 
-```text
-mi-proyecto/
-├── compose.yaml          # Un solo archivo que levanta Frontend + API + BD
-├── backend/
-│   └── Dockerfile        # Receta de la API (puerto 5000, siempre lleva COPY)
-└── frontend/
-    └── Dockerfile        # Receta del cliente web (puerto 80, siempre lleva COPY)
-```
+<FileTree>
+
+- mi-proyecto/
+  - compose.yaml Un solo archivo que levanta Frontend + API + BD
+  - backend/
+    - Dockerfile Receta de la API (puerto 5000, siempre lleva COPY)
+  - frontend/
+    - Dockerfile Receta del cliente web (puerto 80, siempre lleva COPY)
+
+</FileTree>
 
 3. `compose.yaml` en formato API (Desarrollo en vivo)
 No se incluye la línea `version:` porque está obsoleta en Docker Compose moderno.

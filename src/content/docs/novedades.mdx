@@ -9,12 +9,17 @@ import Cambio from '../../components/Cambio.astro';
 import Stars from '../../components/Stars.astro';
 
 <Stars />
-<Cambio fecha="28 de diciembre de 2026" hora="12:09 p. m." titulo="Organización y filtros por etiquetas" nueva>
+<Cambio fecha="28 de diciembre de 2026" hora="1:22 p. m." titulo="Diagramas Mermaid, FileTree y correcciones en Git/GitHub y Docker" nueva>
   <Badge text="Mejorado" variant="note" />
 
-- Etiquetas actualizadas en `tags.yaml` con categorías base (`docker`, `github`, `git`) y transversales (`comandos`, `basico`, `despliegue`, `seguridad`, `colaboracion`)
-- Asignación de etiquetas en el frontmatter de los apuntes de Docker y Git/GitHub
-- Hoja de ruta interactiva en zigzag (`TimelineRoadmap`) con filtros, checklist persistente y bifurcaciones cliqueables
+- Integración de `astro-mermaid` en `astro.config.mjs` para reemplazar diagramas de texto estáticos por gráficos responsivos con tema oscuro y paleta de colores `classDef`
+- Conversión de flujos de Git (`git add`, `git merge`, `git rebase`, login de `gh`) y arquitectura de Docker (`Dockerfile → Imagen → Contenedor`, volúmenes persistentes, redes bridge y stack frontend/backend/db) a Mermaid
+- Implementación del componente `<FileTree>` en archivos `.mdx` para visualizar estructuras de carpetas (`.github/` y proyecto Docker)
+
+  <Badge text="Corregido" variant="caution" />
+
+- Corrección de cierre de bloque de código sobrante (`` ```` ``) que desconfiguraba la página de documentación Markdown, portadas de perfil, Wikis y Gist
+- Ajuste de indentación y migración a `.mdx` con reinicio de caché para que `<FileTree>` y los diagramas de Mermaid rendericen sin errores en el menú lateral
 </Cambio>
 <Cambio fecha="26 de diciembre de 2026" hora="12:39 p. m." titulo="Etiquetas y mejores bloques de código">
   <Badge text="Agregado" variant="success" />
@@ -26,11 +31,11 @@ import Stars from '../../components/Stars.astro';
 <Cambio fecha="25 de diciembre de 2026" hora="04:04 p. m." titulo="Actualización del curso de docker" >
   <Badge text="Agregado" variant="success" />
 
-  - Se actualizo el curso de docker con nuevo contenido
+  - Se actualizó el curso de docker con nuevo contenido
 
   <Badge text="Cambiado" variant="note" />
 
-  - Se actualizo el la sección de Diplomas
+  - Se actualizo la sección de Diplomas
 
   <Badge text="Corregido" variant="caution" />
   - Corregido, enlace roto en el apartado de Certificados 
@@ -95,7 +100,7 @@ import Stars from '../../components/Stars.astro';
   - Banner y fondo animado en la portada
   - Sección de Docker con sus primeros apuntes
   - Colores propios para Docker
-  - Modificación al diseño predeterminado de starlight 
+  - Modificación al diseño predeterminado de Starlight 
 </Cambio>
 
 [← Volver al inicio](/OwarDevWiki/)

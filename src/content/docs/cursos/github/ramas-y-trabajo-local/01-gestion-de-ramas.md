@@ -29,20 +29,33 @@ Existen dos formas principales de integrar el trabajo de una rama (`feature`) co
 ### Opción A: `git merge` (Historial real con bifurcaciones)
 Une ambas ramas creando un **nuevo commit de fusión (`M`)**. Conserva la historia exacta de cuándo se creó la rama y cuándo se unió.
 
-```text
-git merge:
-A---B---C-------M  (main)
-         \     /
-          D---E    (feature)
+```mermaid
+gitGraph
+  commit id: "A"
+  commit id: "B"
+  commit id: "C"
+  branch feature
+  checkout feature
+  commit id: "D"
+  commit id: "E"
+  checkout main
+  merge feature id: "M"
 ```
 
 ### Opción B: `git rebase` (Historial lineal y limpio)
 Toma los commits de la rama secundaria (`D`, `E`) y los **reaplica uno por uno encima** del último commit de `main` (`C`), generando nuevos hashes (`D'`, `E'`). Elimina las bifurcaciones del gráfico.
 
-```text
-git rebase:
-A---B---C---D'---E'  (feature sobre main)
+```mermaid
+gitGraph
+  commit id: "A"
+  commit id: "B"
+  commit id: "C"
+  branch feature
+  checkout feature
+  commit id: "D'"
+  commit id: "E'"
 ```
+
 
 ### Comparativa rápida
 
