@@ -1,6 +1,9 @@
 ---
 title: Comandos avanzados, rescate y Git Hooks
 description: "Guía de supervivencia y productividad con git stash, cherry-pick, reflog, bisect, clean, blame, alias avanzados y Git Hooks."
+tags:
+ - git
+ - comandos
 sidebar:
   order: 3
 ---

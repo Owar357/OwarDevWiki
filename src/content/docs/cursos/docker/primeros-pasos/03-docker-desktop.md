@@ -1,6 +1,9 @@
 ---
 title: Conociendo Docker Desktop
 description: Guía rápida de cada apartado de Docker Desktop, qué controles usar a diario y qué omitir.
+tags:
+   - docker
+   - basico
 sidebar:
   order: 3
 ---

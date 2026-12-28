@@ -1,6 +1,10 @@
 ---
 title: Autenticación (SSH / PAT) y sincronización remota
 description: "Configuración de llaves SSH en Windows, Linux y macOS, Personal Access Tokens y comandos push, fetch y pull."
+tags:
+ - github
+ - git
+ - seguridad
 sidebar:
   order: 1
 ---

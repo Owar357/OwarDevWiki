@@ -1,6 +1,9 @@
 ---
 title: Gestión de imágenes
 description: "Descarga desde registros (pull), variantes de peso, construcción (build), etiquetado, filtrado, eliminación, publicación en Docker Hub y exportación/importación sin conexión."
+tags:
+   - docker
+   - comandos
 sidebar:
   order: 2
 ---

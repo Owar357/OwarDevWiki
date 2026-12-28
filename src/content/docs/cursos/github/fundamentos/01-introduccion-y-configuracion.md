@@ -1,6 +1,9 @@
 ---
 title: Configuración inicial, VS Code y .gitignore
 description: Configuración global de Git, extensiones esenciales en VS Code, visibilidad de repositorios y uso de .gitignore.
+tags:
+  - git
+  - basico
 sidebar:
   order: 1
 ---

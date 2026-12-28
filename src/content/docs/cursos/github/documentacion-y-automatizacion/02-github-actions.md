@@ -1,6 +1,9 @@
 ---
 title: Automatización con GitHub Actions
 description: "Fundamentos de CI/CD con GitHub Actions, sintaxis YAML, programación cron y actualización automática del README de perfil."
+tags:
+ - github
+ - despliegue
 sidebar:
   order: 2
 ---

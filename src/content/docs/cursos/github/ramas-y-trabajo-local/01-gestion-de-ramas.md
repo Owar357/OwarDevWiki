@@ -1,6 +1,9 @@
 ---
 title: Gestión de ramas y estrategias de fusión
 description: "Creación, navegación y eliminación de ramas, diferencias entre merge y rebase, y configuración de git pull."
+tags:
+ - git
+ - colaboración
 sidebar:
   order: 1
 ---

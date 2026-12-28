@@ -3,7 +3,7 @@ title: OwarDev Wiki
 description: Código, herramientas y soluciones en un solo lugar.
 template: splash # Remove or comment out this line to display the site sidebar on this page.
 hero:
-  tagline: Conocimiento práctico sobre desarrollo de software.
+  tagline: Desarrollador backend · Apuntes y guías técnicas
   image:
     html: '<img class="banner" src="/OwarDevWiki/banner.png" alt="Banner de OwarDev" width="2048" height="768">'
   actions:
@@ -21,28 +21,9 @@ hero:
 ---
 
 import Stars from '../../components/Stars.astro';
-import { Card, CardGrid, Badge } from "@astrojs/starlight/components";
+import { Card, CardGrid } from "@astrojs/starlight/components";
 
 <Stars />
-
-##  Guías, Documentación y Bitácora Técnica
-
-<div class="hub">
-  <CardGrid stagger>
-    <Card title="Docker" icon="seti:docker">
-      Comandos esenciales, imágenes, contenedores y resolución de problemas.
-
-      [Ver apuntes →](/OwarDevWiki/cursos/docker/primeros-pasos/01-que-es/)
-
-    </Card>
-    <Card title="Git y GitHub" icon="github">
-      Control de versiones, ramas, commits y flujo de trabajo colaborativo.
-
-      [Ver apuntes →](/OwarDevWiki/cursos/github/fundamentos/01-introduccion-y-configuracion/)
-    </Card>
-  </CardGrid>
-</div>
-
 
 ## Sobre mí
 
@@ -64,4 +45,22 @@ import { Card, CardGrid, Badge } from "@astrojs/starlight/components";
       de forma remota. Esta wiki es donde documento lo que aprendo.
     </p>
   </div>
+</div>
+
+## Guías, Documentación y Bitácora Técnica
+
+<div class="hub">
+  <CardGrid stagger>
+    <Card title="Docker" icon="seti:docker">
+      Comandos esenciales, imágenes, contenedores y resolución de problemas.
+
+      [Ver apuntes →](/OwarDevWiki/cursos/docker/primeros-pasos/01-que-es/)
+
+    </Card>
+    <Card title="Git y GitHub" icon="github">
+      Control de versiones, ramas, commits y flujo de trabajo colaborativo.
+
+      [Ver apuntes →](/OwarDevWiki/cursos/github/fundamentos/01-introduccion-y-configuracion/)
+    </Card>
+  </CardGrid>
 </div>

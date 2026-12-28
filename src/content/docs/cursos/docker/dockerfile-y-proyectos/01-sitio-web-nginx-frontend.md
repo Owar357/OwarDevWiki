@@ -1,6 +1,9 @@
 ---
 title: Despliegue de sitio web estático con Nginx
 description: "Cómo crear un Dockerfile con nginx:alpine para empaquetar y servir un frontend o sitio estático (HTML/CSS/JS) en Docker."
+tags:
+   - docker
+   - despliegue
 sidebar:
   order: 1
 ---

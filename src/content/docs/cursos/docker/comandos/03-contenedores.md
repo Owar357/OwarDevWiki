@@ -1,6 +1,9 @@
 ---
 title: Gestión de contenedores
 description: "Ejecución (docker run),múltiples instancias, ciclo de vida, mapeo de puertos, eliminación, monitoreos(stats), inspección (inspect) y acceso interno (exec)."
+tags:
+   - docker
+   - comandos
 sidebar:
   order: 3
 ---

@@ -1,6 +1,10 @@
 ---
 title: Comandos esenciales y flujo de trabajo
 description: "Ciclo de vida de los archivos en Git: inicialización, área de preparación (staging), commits e historial."
+tags:
+  - git
+  - comandos
+  - basico
 sidebar:
   order: 2
 ---

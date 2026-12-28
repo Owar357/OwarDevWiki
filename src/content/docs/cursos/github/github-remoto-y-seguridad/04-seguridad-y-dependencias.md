@@ -1,6 +1,9 @@
 ---
 title: Seguridad, Dependabot y Code Scanning
 description: "Automatización de parches con Dependabot en Laravel/.NET/npm, detección de secretos expuestos y análisis estático con CodeQL."
+tags:
+ - github
+ - seguridad
 sidebar:
   order: 4
 ---

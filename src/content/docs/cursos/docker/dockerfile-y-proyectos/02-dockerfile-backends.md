@@ -1,6 +1,9 @@
 ---
 title: Dockerfile y despliegue de backends
 description: "Instrucciones clave de un Dockerfile, cómo aprovechar la caché por capas, el .dockerignore y plantillas listas para APIs en Python, Node y PHP."
+tags:
+   - docker
+   - despliegue
 sidebar:
   order: 2
 ---

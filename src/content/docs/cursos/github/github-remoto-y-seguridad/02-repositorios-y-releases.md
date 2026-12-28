@@ -1,6 +1,9 @@
 ---
 title: Fork, Estrellas, Organizaciones y Releases
 description: "Gestión de copias independientes (Fork), marcadores, organizaciones de equipo y versionado semántico en Releases."
+tags:
+ - github
+ - colaboración
 sidebar:
   order: 2
 ---

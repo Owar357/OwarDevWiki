@@ -1,6 +1,9 @@
 ---
 title: Documentación Markdown, Portadas de Perfil, Wikis y Gist
 description: "Diagramas Mermaid en Markdown, creación de portada de perfil en GitHub, documentación con Wikis y fragmentos con Gist."
+tags:
+ - github
+ - basico
 sidebar:
   order: 1
 ---

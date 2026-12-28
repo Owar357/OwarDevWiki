@@ -1,6 +1,9 @@
 ---
 title: Volúmenes y persistencia (Bind Mounts vs. Volumes)
 description: "Cómo evitar que mis datos se borren al eliminar un contenedor, cuándo y dónde se conectan, diferencia entre Bind Mount y Named Volume, y ejemplos reales."
+tags:
+   - docker
+   - comandos
 sidebar:
   order: 5
 ---

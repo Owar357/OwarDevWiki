@@ -1,6 +1,9 @@
 ---
 title: Despliegue Fullstack con Docker Compose (Frontend + API + BD)
 description: "Cómo conectar un frontend, una API backend y una base de datos en un solo compose.yaml usando red interna, Bind Mounts en desarrollo y Nginx como Reverse Proxy."
+tags:
+   - docker
+   - despliegue
 sidebar:
   order: 3
 ---

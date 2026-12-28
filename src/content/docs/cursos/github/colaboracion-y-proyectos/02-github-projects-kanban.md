@@ -1,6 +1,9 @@
 ---
 title: GitHub Projects (Kanban), Labels y Flujo Multi-Repo
 description: "Gestión visual con tableros Kanban, cierre automático de Issues, etiquetas estandarizadas, Draft PRs y proyectos multi-repositorio."
+tags:
+ - github
+ - colaboracion 
 sidebar:
   order: 2
 ---

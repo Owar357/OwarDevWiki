@@ -1,6 +1,9 @@
 ---
 title: Issues, Pull Requests y Plantillas
 description: "Gestión de incidencias con Issues, ciclo completo de Pull Requests y estandarización mediante plantillas en .github."
+tags:
+ - github
+ - colaboracion
 sidebar:
   order: 1
 ---

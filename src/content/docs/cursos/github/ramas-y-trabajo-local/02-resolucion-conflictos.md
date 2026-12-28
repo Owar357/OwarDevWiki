@@ -1,6 +1,10 @@
 ---
 title: Resolución de conflictos en Git
 description: "Identificación de marcadores de conflicto, resolución manual o en VS Code y limpieza posterior al merge."
+tags:
+ - git
+ - colaboración
+ - comandos
 sidebar:
   order: 2
 ---

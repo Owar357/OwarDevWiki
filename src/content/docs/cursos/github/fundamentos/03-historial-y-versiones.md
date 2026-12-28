@@ -1,6 +1,9 @@
 ---
 title: Historial, versiones y corrección de errores
 description: "Uso de git reset vs git revert, gestión de versiones con git tag, navegación con checkout y alias de logs."
+tags:
+  - git
+  - comandos
 sidebar:
   order: 3
 ---

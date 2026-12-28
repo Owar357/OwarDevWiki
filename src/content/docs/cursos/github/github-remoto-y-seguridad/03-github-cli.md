@@ -1,6 +1,9 @@
 ---
 title: GitHub CLI (gh)
 description: "Instalación, autenticación y referencia rápida de comandos para gestionar GitHub desde la terminal."
+tags:
+ - github
+ - comandos
 sidebar:
   order: 3
 ---

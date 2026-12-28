@@ -1,6 +1,10 @@
 ---
 title: GitHub Pages, Codespaces y Pro Tips
 description: "Despliegue gratuito de sitios estáticos con GitHub Pages, dominios personalizados, entornos Codespaces y atajos de productividad."
+tags:
+ - github
+ - despliegue
+ - 
 sidebar:
   order: 3
 ---

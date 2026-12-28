@@ -1,6 +1,10 @@
 ---
 title: Docker Compose (Uso diario)
 description: "Conceptos clave, gestión multicontenedor(servicios, redes, vólumenes, variables y secrets) y comandos esenciales desde docker-compose.yml."
+tags:
+   - docker
+   - comandos
+   - despliegue
 sidebar:
   order: 4
 ---

@@ -1,6 +1,10 @@
 ---
 title: Redes en Docker
 description: "Cómo se comunican mis contenedores entre sí, tipos de redes (bridge, host, none), crear redes propias y mapear puertos."
+tags:
+   - docker
+   - comandos
+   - seguridad
 sidebar:
   order: 6
 ---

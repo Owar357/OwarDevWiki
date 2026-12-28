@@ -1,6 +1,9 @@
 ---
 title: Sistema, ayuda y limpieza
 description: "Comandos rápidos para ver mi versión de Docker, revisar cuánto espacio está ocupando y limpiar basura sin borrar mis datos."
+tags:
+   - docker
+   - comandos
 sidebar:
   order: 1
 ---

@@ -1,31 +1,58 @@
 tags:
+  # --- Cursos principales ---
   docker:
     label: "Docker"
-    description: "Contenedores, imágenes y Compose"
+    description: "Contenedores, imágenes, Compose y despliegue"
     color: "#2496ed"
     icon: "🐳"
     priority: 100
+
   github:
     label: "GitHub"
-    description: "Repositorios, colaboración y automatización"
+    description: "Repositorios remotos, colaboración, Projects y automatización"
     color: "#8957e5"
+    priority: 95
     icon: "🐙"
-    priority: 90
+
   git:
     label: "Git"
-    description: "Control de versiones"
+    description: "Control de versiones local, ramas, historial y conflictos"
     color: "#f05032"
     icon: "🌿"
-    priority: 80
+    priority: 90
+
+  # --- Transversales (sirven en ambos cursos) ---
   comandos:
     label: "Comandos"
-    description: "Hojas rápidas para consultar"
+    description: "Hojas rápidas de referencia para consultar al instante"
     color: "#f59e0b"
     icon: "⌨️"
-    priority: 70
+    priority: 80
+
   basico:
     label: "Básico"
-    description: "Para empezar desde cero"
+    description: "Para empezar desde cero o recordar fundamentos"
     color: "#22c55e"
     icon: "🌱"
+    priority: 75
+
+  despliegue:
+    label: "Despliegue"
+    description: "Dockerfile, Compose, Nginx, GitHub Actions y Pages"
+    color: "#06b6d4"
+    icon: "🚀"
+    priority: 70
+
+  seguridad:
+    label: "Seguridad"
+    description: "SSH, PAT, Dependabot, Code Scanning y redes seguras"
+    color: "#ef4444"
+    icon: "🔐"
+    priority: 65
+
+  colaboracion:
+    label: "Colaboración"
+    description: "Ramas, conflictos, Pull Requests, Issues y Projects"
+    color: "#ec4899"
+    icon: "🤝"
     priority: 60

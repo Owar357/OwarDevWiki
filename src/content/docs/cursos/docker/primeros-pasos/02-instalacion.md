@@ -1,6 +1,9 @@
 ---
 title: Instalación en Windows (Docker Desktop + WSL2)
 description: Configuración de Docker Desktop integrado con Ubuntu en WSL2 para operar desde un entorno Linux nativo.
+tags:
+   - docker
+   - basico
 sidebar:
   order: 2
 ---
