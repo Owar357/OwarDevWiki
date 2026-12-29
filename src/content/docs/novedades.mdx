@@ -9,9 +9,15 @@ import Cambio from '../../components/Cambio.astro';
 import Stars from '../../components/Stars.astro';
 
 <Stars />
-<Cambio fecha="28 de diciembre de 2026" hora="1:22 p. m." titulo="Diagramas Mermaid, FileTree y correcciones en Git/GitHub y Docker" nueva>
-  <Badge text="Mejorado" variant="note" />
 
+<Cambio fecha="28 de diciembre de 2026" hora="1:22 p. m." titulo="Diagramas Mermaid, FileTree y correcciones en Git/GitHub y Docker" nueva>
+  <Badge text="Agregado" variant="success" />
+
+- Archivos `manifest.webmanifest` y `sw.js` añadidos en `public/` junto con los íconos PWA (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) para habilitar la instalación de la wiki como aplicación
+- Registro del manifest, `theme-color` y Service Worker en `head` dentro de `astro.config.mjs` bajo la ruta base `/OwarDevWiki/`
+- Precarga automática de todas las páginas mediante `sitemap-0.xml`, estilos, scripts y fuentes en caché local para consultar los apuntes sin conexión a internet
+
+  <Badge text="Mejorado" variant="note" />
 - Integración de `astro-mermaid` en `astro.config.mjs` para reemplazar diagramas de texto estáticos por gráficos responsivos con tema oscuro y paleta de colores `classDef`
 - Conversión de flujos de Git (`git add`, `git merge`, `git rebase`, login de `gh`) y arquitectura de Docker (`Dockerfile → Imagen → Contenedor`, volúmenes persistentes, redes bridge y stack frontend/backend/db) a Mermaid
 - Implementación del componente `<FileTree>` en archivos `.mdx` para visualizar estructuras de carpetas (`.github/` y proyecto Docker)

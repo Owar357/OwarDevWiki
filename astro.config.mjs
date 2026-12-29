@@ -18,6 +18,30 @@ export default defineConfig({
     starlight({
       title: 'OwarDev Wiki',
       favicon: '/favicon.png',
+      head:[{
+        tag: 'link',
+        attrs: {
+            rel: 'manifest',
+            href: '/OwarDevWiki/manifest.webmanifest',
+          },
+      },{
+          tag: 'meta',
+          attrs: {
+            name: 'theme-color',
+            content: '#17181c',
+          },
+        },
+        {
+          tag: 'script',
+          content: `
+            if ('serviceWorker' in navigator) {
+              window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/OwarDevWiki/sw.js', { scope: '/OwarDevWiki/' });
+              });
+            }
+          `,
+        },
+    ],
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
       },

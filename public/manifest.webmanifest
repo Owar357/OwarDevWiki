@@ -1,0 +1,16 @@
+{
+  "name": "OwarDev Wiki",
+  "short_name": "OwarDev",
+  "description": "Apuntes y guías técnicas de desarrollo de software.",
+  "lang": "es",
+  "start_url": "/OwarDevWiki/",
+  "scope": "/OwarDevWiki/",
+  "display": "standalone",
+  "background_color": "#17181c",
+  "theme_color": "#17181c",
+  "icons": [
+    { "src": "/OwarDevWiki/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/OwarDevWiki/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/OwarDevWiki/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
